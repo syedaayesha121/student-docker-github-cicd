@@ -1,0 +1,40 @@
+services:
+  app:
+    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME}/${IMAGE_NAME:-student-portal}:latest
+    container_name: student-portal-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      CI_ENVIRONMENT: production
+      app.baseURL: ${APP_BASE_URL:-http://localhost:8080/}
+      database.default.hostname: db
+      database.default.database: ${DB_DATABASE:-student_db}
+      database.default.username: ${DB_USERNAME:-student_user}
+      database.default.password: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      database.default.DBDriver: MySQLi
+      database.default.port: 3306
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: student-portal-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-student_db}
+      MYSQL_USER: ${DB_USERNAME:-student_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  mysql_data:

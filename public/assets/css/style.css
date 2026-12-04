@@ -1,0 +1,246 @@
+:root {
+    --sms-sidebar-width: 260px;
+    --sms-primary: #2563eb;
+    --sms-primary-dark: #1d4ed8;
+    --sms-sidebar-bg: #0f172a;
+    --sms-sidebar-hover: #1e293b;
+    --sms-bg: #f1f5f9;
+    --sms-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+body {
+    background-color: var(--sms-bg);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+}
+
+/* Sidebar Layout */
+.sms-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sms-sidebar {
+    width: var(--sms-sidebar-width);
+    background: var(--sms-sidebar-bg);
+    color: #cbd5e1;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+    z-index: 1040;
+}
+
+.sms-sidebar .sms-brand {
+    padding: 1.25rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.sms-brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    color: #fff;
+}
+
+.sms-nav {
+    padding: 1rem 0.75rem;
+    flex: 1;
+}
+
+.sms-nav-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    padding: 0.5rem 0.75rem 0.35rem;
+    font-weight: 600;
+}
+
+.sms-nav .nav-link {
+    color: #cbd5e1;
+    border-radius: 8px;
+    padding: 0.6rem 0.85rem;
+    margin-bottom: 0.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.925rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sms-nav .nav-link:hover {
+    background-color: var(--sms-sidebar-hover);
+    color: #ffffff;
+}
+
+.sms-nav .nav-link.active {
+    background-color: var(--sms-primary);
+    color: #ffffff;
+}
+
+.sms-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sms-topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.sms-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.sms-footer {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.825rem;
+    color: #64748b;
+}
+
+/* Cards & Stat Tiles */
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: var(--sms-card-shadow);
+}
+
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+.stat-card {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    padding: 1.25rem;
+    box-shadow: var(--sms-card-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.table thead th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    background-color: #f8fafc;
+    border-bottom-width: 1px;
+    font-weight: 600;
+}
+
+/* Login Page */
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+}
+
+/* Mobile Sidebar */
+@media (max-width: 991.98px) {
+    .sms-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+    }
+
+    .sms-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .sms-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 1035;
+    }
+
+    .sms-backdrop.show {
+        display: block;
+    }
+}
+
+/* Print Styles for Result Cards */
+@media print {
+    .sms-sidebar,
+    .sms-topbar,
+    .sms-footer,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff;
+    }
+
+    .sms-content {
+        padding: 0;
+    }
+
+    .card {
+        border: none;
+        box-shadow: none;
+    }
+}
