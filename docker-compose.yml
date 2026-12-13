@@ -3,6 +3,8 @@ services:
     image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME}/${IMAGE_NAME:-student-portal}:latest
     container_name: student-portal-app
     restart: unless-stopped
+    volumes:
+      - ./app.env:/var/www/html/.env:ro
     ports:
       - "${APP_PORT:-8080}:80"
     environment:
