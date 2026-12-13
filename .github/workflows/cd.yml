@@ -27,7 +27,9 @@ jobs:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          test -f .env || { echo "Create .env from .env.example on the VM first."; exit 1; }
+          ENV_FILE="$HOME/student-portal/.env"
+          test -f "$ENV_FILE" || { echo "Create $ENV_FILE first."; exit 1; }
+          cp "$ENV_FILE" .env
           printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
           docker compose pull
           docker compose up -d
